@@ -121,6 +121,8 @@ type ResultsViewData struct {
 	Chain              []*CertViewData
 	// ChainGraph is the certificate trust path graph for the chain visualization section.
 	ChainGraph *ChainGraphData
+	// P256Advisory holds banner details when any certificate in the scan or active trust path uses ECDSA P-256.
+	P256Advisory *P256AdvisoryViewData
 	// IsManual indicates the result was produced from a manually uploaded PEM certificate.
 	IsManual bool
 	// ChainDownloadURL is the server-side URL for downloading only the presented certificate chain.

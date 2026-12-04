@@ -26,6 +26,47 @@
         {{end}}
     </div>
 
+    {{with .P256Advisory}}
+    <section class="uvy-alert{{if .AlertClass}} {{.AlertClass}}{{end}} co-p256-banner" aria-label="ECDSA P-256 advisory">
+        <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#{{.IconID}}"></use></svg>
+        <div class="co-p256-content">
+            <strong>{{.Title}}</strong>
+            <p class="co-p256-summary">{{.Summary}}</p>
+            {{if .Detail}}
+            <p class="co-p256-summary">{{.Detail}}</p>
+            {{end}}
+            <ul class="co-p256-list">
+                {{range .CACerts}}
+                <li>
+                    <span class="uvy-badge">ECDSA P-256</span>
+                    <span class="co-p256-role">{{.Role}}</span>
+                    <span class="co-mono-val">{{.Subject}}</span>
+                    {{if not .InChain}}<span class="uvy-hint">(trust path)</span>{{end}}
+                </li>
+                {{end}}
+                {{range .ServerCerts}}
+                <li>
+                    <span class="uvy-badge">ECDSA P-256</span>
+                    <span class="co-p256-role">{{.Role}}</span>
+                    <span class="co-mono-val">{{.Subject}}</span>
+                    {{if not .InChain}}<span class="uvy-hint">(trust path)</span>{{end}}
+                </li>
+                {{end}}
+            </ul>
+            <div class="co-p256-links">
+                <a class="with-icon" href="{{.ChromeURL}}" target="_blank" rel="noopener noreferrer">
+                    Google Chrome announcement
+                    <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
+                </a>
+                <a class="with-icon" href="{{.MozillaURL}}" target="_blank" rel="noopener noreferrer">
+                    Mozilla post-quantum transition
+                    <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    {{end}}
+
     {{if .ChainGraph}}
     <section class="uvy-panel co-graph-panel">
         <div class="uvy-panel__header">

@@ -99,6 +99,21 @@ an amber outline with a “⚠ Distrusted” label. The outline remains amber wh
 node is selected; ⛔ continues to indicate expiration independently. A matching
 legend entry and amber certificate overview callout identify the warning.
 
+## ECDSA P-256 deprecation and post-quantum advisory banner
+
+When a scanned certificate chain or active trust path includes a certificate using an
+ECDSA P-256 (`secp256r1`) public key, the scan results display an advisory banner
+referencing [Google Chrome’s announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
+and [Mozilla’s post-quantum transition announcement](https://blog.mozilla.org/en/mozilla/post-quantum-transition/).
+
+- **CA certificate with ECDSA P-256 key**: Displays a warning banner before March 15, 2027 UTC
+  noting Chrome’s upcoming distrust of P-256 CA keys, and automatically switches to a danger
+  banner on and after March 15, 2027 UTC.
+- **Server certificate with ECDSA P-256 key only**: Displays an informational advisory noting
+  the recommendation to migrate server keys away from ECDSA P-256.
+- **Mermaid trust path diagram**: Remains unchanged by this banner until any formal distrust
+  is recorded through the distrust sources.
+
 Mozilla warnings link to the public OneCRL record and, when provided, the related
 Mozilla issue (which may require access). Numeric bug references are expanded into
 Bugzilla URLs; invalid links are omitted. CCADB warnings retain the specific

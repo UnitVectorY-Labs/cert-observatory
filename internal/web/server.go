@@ -67,6 +67,14 @@ type Server struct {
 	templates  *template.Template
 	httpServer *http.Server
 	logger     *slog.Logger
+	now        func() time.Time
+}
+
+func (s *Server) currentTime() time.Time {
+	if s != nil && s.now != nil {
+		return s.now()
+	}
+	return time.Now()
 }
 
 // Repository defines the database operations needed by the web server.
