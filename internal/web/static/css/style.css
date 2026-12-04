@@ -530,6 +530,46 @@ main.page {
   margin-top: var(--uvy-space-2);
 }
 
+/* ECDSA P-256 deprecation / post-quantum advisory banner */
+.co-p256-banner {
+  margin: 0;
+}
+.co-p256-content {
+  min-width: 0;
+}
+.co-p256-summary {
+  margin: var(--uvy-space-1) 0 0;
+  max-width: none;
+}
+.co-p256-list {
+  list-style: none;
+  margin: var(--uvy-space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--uvy-space-1);
+}
+.co-p256-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uvy-space-2);
+  margin: 0;
+  max-width: none;
+  font-size: var(--uvy-text-sm);
+}
+.co-p256-role {
+  font-weight: 600;
+  color: var(--uvy-text);
+}
+.co-p256-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uvy-space-2) var(--uvy-space-4);
+  margin-top: var(--uvy-space-3);
+  font-size: var(--uvy-text-sm);
+}
+
 /* Settings disclosure panel */
 .co-settings {
   margin-top: var(--uvy-space-5);
