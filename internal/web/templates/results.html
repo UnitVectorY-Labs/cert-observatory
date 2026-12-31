@@ -26,43 +26,43 @@
         {{end}}
     </div>
 
-    {{with .P256Advisory}}
-    <section class="uvy-alert{{if .AlertClass}} {{.AlertClass}}{{end}} co-p256-banner" aria-label="ECDSA P-256 advisory">
+    {{with .PQCAdvisory}}
+    <section class="uvy-alert{{if .AlertClass}} {{.AlertClass}}{{end}} co-pqc-banner" aria-label="Post-quantum and legacy algorithm advisory">
         <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#{{.IconID}}"></use></svg>
-        <div class="co-p256-content">
+        <div class="co-pqc-content">
             <strong>{{.Title}}</strong>
-            <p class="co-p256-summary">{{.Summary}}</p>
+            <p class="co-pqc-summary">{{.Summary}}</p>
             {{if .Detail}}
-            <p class="co-p256-summary">{{.Detail}}</p>
+            <p class="co-pqc-summary">{{.Detail}}</p>
             {{end}}
-            <ul class="co-p256-list">
+            <ul class="co-pqc-list">
                 {{range .CACerts}}
                 <li>
-                    <span class="uvy-badge">ECDSA P-256</span>
-                    <span class="co-p256-role">{{.Role}}</span>
+                    <span class="uvy-badge">{{.Algorithm}}</span>
+                    <span class="co-pqc-role">{{.Role}}</span>
                     <span class="co-mono-val">{{.Subject}}</span>
                     {{if not .InChain}}<span class="uvy-hint">(trust path)</span>{{end}}
                 </li>
                 {{end}}
                 {{range .ServerCerts}}
                 <li>
-                    <span class="uvy-badge">ECDSA P-256</span>
-                    <span class="co-p256-role">{{.Role}}</span>
+                    <span class="uvy-badge">{{.Algorithm}}</span>
+                    <span class="co-pqc-role">{{.Role}}</span>
                     <span class="co-mono-val">{{.Subject}}</span>
                     {{if not .InChain}}<span class="uvy-hint">(trust path)</span>{{end}}
                 </li>
                 {{end}}
             </ul>
-            <div class="co-p256-links">
-                <a class="with-icon" href="{{.ChromeURL}}" target="_blank" rel="noopener noreferrer">
-                    Google Chrome announcement
+            {{if .Links}}
+            <div class="co-pqc-links">
+                {{range .Links}}
+                <a class="with-icon" href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+                    {{.Label}}
                     <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
                 </a>
-                <a class="with-icon" href="{{.MozillaURL}}" target="_blank" rel="noopener noreferrer">
-                    Mozilla post-quantum transition
-                    <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
-                </a>
+                {{end}}
             </div>
+            {{end}}
         </div>
     </section>
     {{end}}
@@ -187,6 +187,7 @@
                     </h3>
                     <div class="co-cert-meta">
                         {{if $cert.PublicKeyInfo}}<span class="uvy-badge">{{$cert.PublicKeyInfo}}</span>{{end}}
+                        {{with $cert.PQCAdvisory}}<span class="uvy-status {{.StatusClass}}">{{.StatusLabel}}</span>{{end}}
                         {{if $cert.DistrustRules}}<span class="uvy-status uvy-status--warn">Distrusted</span>{{end}}
                         {{if $cert.IsExpired}}
                         <span class="uvy-status uvy-status--danger">Expired</span>
@@ -253,6 +254,7 @@
                     </h3>
                     <div class="co-cert-meta">
                         {{if $gc.PublicKeyInfo}}<span class="uvy-badge">{{$gc.PublicKeyInfo}}</span>{{end}}
+                        {{with $gc.PQCAdvisory}}<span class="uvy-status {{.StatusClass}}">{{.StatusLabel}}</span>{{end}}
                         {{if $gc.DistrustRules}}<span class="uvy-status uvy-status--warn">Distrusted</span>{{end}}
                         {{if $gc.IsExpired}}
                         <span class="uvy-status uvy-status--danger">Expired</span>
@@ -421,6 +423,25 @@
             </div>
             {{end}}
         </dl>
+        {{with .PQCAdvisory}}
+        <div class="uvy-alert{{if .AlertClass}} {{.AlertClass}}{{end}} co-cert-pqc-callout" role="note" aria-label="Certificate post-quantum advisory">
+            <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#{{.IconID}}"></use></svg>
+            <div class="co-pqc-content">
+                <strong>{{.Title}}</strong>
+                <p class="co-pqc-summary">{{.Summary}}</p>
+                {{if .Links}}
+                <div class="co-pqc-links">
+                    {{range .Links}}
+                    <a class="with-icon" href="{{.URL}}" target="_blank" rel="noopener noreferrer">
+                        {{.Label}}
+                        <svg class="icon icon-small" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#tabler-external-link"></use></svg>
+                    </a>
+                    {{end}}
+                </div>
+                {{end}}
+            </div>
+        </div>
+        {{end}}
     </section>
     {{end}}
 

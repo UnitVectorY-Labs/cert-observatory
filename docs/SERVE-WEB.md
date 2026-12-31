@@ -99,19 +99,34 @@ an amber outline with a “⚠ Distrusted” label. The outline remains amber wh
 node is selected; ⛔ continues to indicate expiration independently. A matching
 legend entry and amber certificate overview callout identify the warning.
 
-## ECDSA P-256 deprecation and post-quantum advisory banner
+## Post-quantum and legacy algorithm advisory
 
-When a scanned certificate chain or active trust path includes a certificate using an
-ECDSA P-256 (`secp256r1`) public key, the scan results display an advisory banner
-referencing [Google Chrome’s announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
-and [Mozilla’s post-quantum transition announcement](https://blog.mozilla.org/en/mozilla/post-quantum-transition/).
+When a scanned certificate chain or active trust path includes a certificate whose
+public key is targeted for accelerated migration by
+[Google Chrome’s announcement](https://blog.google/security/keeping-https-connections-safe-in-chrome/),
+[Mozilla’s post-quantum transition announcement](https://blog.mozilla.org/en/mozilla/post-quantum-transition/),
+or the December 30, 2026 [USG Follow-Up Joint Statement on Post-Quantum Cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/)
+(ODNI, ONCD, NSA, CISA, and NIST), scan results display both a top-level advisory banner
+and a per-certificate callout in the **Cryptography** section of each affected certificate
+(including Root CAs, Intermediate CAs, and Server Certificates):
 
-- **CA certificate with ECDSA P-256 key**: Displays a warning banner before March 15, 2027 UTC
-  noting Chrome’s upcoming distrust of P-256 CA keys, and automatically switches to a danger
-  banner on and after March 15, 2027 UTC.
-- **Server certificate with ECDSA P-256 key only**: Displays an informational advisory noting
-  the recommendation to migrate server keys away from ECDSA P-256.
-- **Mermaid trust path diagram**: Remains unchanged by this banner until any formal distrust
+- **Algorithms covered**:
+  - **ECDSA P-256 (`secp256r1`)**: Covered by Chrome, Mozilla, and the USG Joint Statement.
+    CA certificates display a warning banner before March 15, 2027 UTC noting Chrome’s upcoming
+    distrust and automatically switch to a danger banner on and after March 15, 2027 UTC.
+    Server-only P-256 certificates display an informational advisory.
+  - **DSA**: Prioritized for accelerated migration to NIST PQC standards in the USG Joint
+    Statement (displays a warning advisory for both CA and server certificates).
+  - **Ed25519 and prime-field elliptic curves other than P-384 or P-521** (such as ECDSA P-224
+    or `secp256k1`): Covered by the USG Joint Statement’s accelerated prime-field elliptic curve
+    transition guidance (warning for CA keys, informational for server keys).
+  - **ECDSA P-384, ECDSA P-521, RSA, and ML-DSA**: Not flagged by this advisory (P-384 and
+    P-521 are explicitly excluded from the USG accelerated prime-field curve list).
+- **Per-certificate inspection (including Root CAs)**: Selecting any affected certificate in the
+  chain or trust path displays a header status indicator and an educational callout directly
+  under **Cryptography** explaining the role-specific guidance and linking to the relevant
+  official statements.
+- **Mermaid trust path diagram**: Remains unchanged by this advisory until any formal distrust
   is recorded through the distrust sources.
 
 Mozilla warnings link to the public OneCRL record and, when provided, the related
