@@ -60,6 +60,7 @@ type CrawlResultInput struct {
 // CertViewData is the view model for certificate display.
 type CertViewData struct {
 	DistrustRules         []distrust.Rule
+	PQCAdvisory           *CertPQCAdvisory
 	HashHex               string
 	Position              int
 	PEM                   string
@@ -121,8 +122,9 @@ type ResultsViewData struct {
 	Chain              []*CertViewData
 	// ChainGraph is the certificate trust path graph for the chain visualization section.
 	ChainGraph *ChainGraphData
-	// P256Advisory holds banner details when any certificate in the scan or active trust path uses ECDSA P-256.
-	P256Advisory *P256AdvisoryViewData
+	// PQCAdvisory holds banner details when any certificate in the scan or active trust path
+	// uses a public key covered by browser deprecation or USG post-quantum migration advisories.
+	PQCAdvisory *PQCAdvisoryViewData
 	// IsManual indicates the result was produced from a manually uploaded PEM certificate.
 	IsManual bool
 	// ChainDownloadURL is the server-side URL for downloading only the presented certificate chain.
